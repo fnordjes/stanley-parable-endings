@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Stanley Parable endings map</title>
+<meta name="claude:search" content="An interactive flowchart of every ending in The Stanley Parable and Ultra Deluxe. Pick an ending to see its route traced in yellow from Stanley's office, with steps and what the bucket changes. Filter by original, new or bucket endings and tick off the ones you have seen. Also: ending guide, walkthrough tree, completion checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#2b2a28);--ink:light-dark(#1c1b19,#f5f3ee);--soft:light-dark(#5d5a54,#c4bfb5);--room:light-dark(#e4e2dd,#45433f);--line:light-dark(#a5a199,#7d7971);--card:light-dark(#fff,#34322f);--new:light-dark(#1f56b5,#2f68cc);--red:#b3261e;--y:#ffd60a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:28px max(16px,calc(50% - 620px))}
+header{background:var(--y);color:#1c1b19}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 8px}
+header p{margin:0;max-width:62ch}
+h2{font-size:28px;line-height:1.1;margin:0 0 10px}h3{font-size:24px;line-height:1.1;margin:0 0 4px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--new);outline-offset:2px}
+#tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+#count{margin-left:auto;font-weight:600}
+#work{display:grid;grid-template-columns:minmax(0,800px) minmax(0,1fr);gap:32px;align-items:start}
+.scroll{overflow-x:auto}
+#map{display:block;width:100%;min-width:700px;height:auto;font-family:inherit}
+#map text{fill:var(--ink)}
+#map .e{cursor:pointer}#map .e rect{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+#map .ud rect{fill:var(--new);stroke:var(--new)}#map .bk rect{fill:var(--red);stroke:var(--red)}
+#map .ud text,#map .bk text{fill:#fff}
+#map .on rect{fill:var(--y);stroke:#1c1b19;stroke-width:3}#map .on text{fill:#1c1b19}
+#map .dim{opacity:.22}#map .e:focus-visible{outline:none}#map .e:focus-visible rect{stroke-width:5}
+#panel{position:sticky;top:20px;border:2px solid var(--ink);border-radius:4px;padding:20px;background:var(--card)}
+#panel ol{padding-left:22px;margin:14px 0}#panel li{margin-bottom:5px}#panel p{margin:8px 0}
+.kind{color:var(--soft);margin:0!important}.buck{border-top:1px solid var(--line);padding-top:10px}
+#bucket{background:var(--room)}
+.sum{display:flex;flex-wrap:wrap;gap:16px 40px;margin:20px 0 28px}.sum b{display:block;font-size:48px;line-height:1;font-weight:800}
+#blist{columns:3 300px;column-gap:32px;margin:0}#blist div{break-inside:avoid;padding:8px 0;border-top:1px solid var(--line)}#blist dt{font-weight:800}#blist dd{margin:0}
+footer{font-size:14px;color:var(--soft)}footer p{max-width:80ch;margin:0 0 8px}a{color:inherit}
+@media(max-width:1000px){#work{grid-template-columns:minmax(0,1fr);gap:12px}#panel{top:auto;bottom:8px;max-height:40vh;overflow:auto;padding:14px;box-shadow:0 0 0 8px var(--bg)}}
+</style></head><body>
+<header class="band"><h1>Every ending in The Stanley Parable</h1>
+<p>Choose an ending and the yellow line will show you the way there from Stanley's office. Covers the 2013 game and Ultra Deluxe. Spoilers everywhere.</p></header>
+<main>
+<section class="band"><div id="tools"></div>
+<div id="work"><div class="scroll" id="sc"><svg id="map" role="group" aria-label="Flowchart of endings, branching from Stanley's office to the left door, the right door and the New Content door"></svg></div>
+<aside id="panel" aria-live="polite"></aside></div></section>
+<section class="band" id="bucket"><h2>The bucket changes most of them</h2>
+<p style="max-width:68ch;margin:0">Finish the Stanley Parable 2 expo and the Reassurance Bucket appears in the second office room. Pick it up, then follow a normal route. Coward, Whiteboard and Heaven get nothing new from it.</p>
+<div class="sum"><div><b>19</b>original endings</div><div><b>9</b>new in Ultra Deluxe</div><div><b>18</b>bucket endings</div><div><b>46</b>in total</div></div>
+<dl id="blist"></dl></section>
+</main>
+<footer class="band"><p>Counts vary between guides, mostly over what qualifies as an ending. This map's tally matches the fan wiki's total of 46, counting Zending, Games and Art as one shared bucket ending. The wiki's own list may group some differently.</p>
+<p>Also worth knowing: past the employee lounge, the open door on the left can take you back to the left-door route.</p>
+<p>Routes checked against <a href="https://www.gamepressure.com/the-stanley-parable-ultra-deluxe/left-door/zbfbc0">Gamepressure</a> and <a href="https://gamerant.com/the-stanley-parable-ultra-deluxe-all-endings-get-how/">Game Rant</a>. Unofficial fan guide.</p></footer>
+<script>{
+// places: id:[label, parent, side(L,R,C), row]
+const P={
+office:["Stanley's office",null,"C",0.5],
+open:["Open-plan office","office","C",2],
+left:["Left door","open","L",3.4],right:["Right door","open","R",3.4],
+hall:["Meeting room hall","left","L",5],stairs:["Stairwell","hall","L",6],boss:["Boss's office","stairs","L",7.5],
+secret:["Secret lift down","boss","L",9],mcf:["Mind control facility","secret","L",10],ctrl:["Power controls","mcf","L",11.5],
+lounge:["Employee lounge","right","R",5],ware:["Warehouse","lounge","R",6.5],lift:["Cargo lift","ware","R",8],
+cat:["Catwalk doors","lift","R",9],blue:["Baby game","cat","R",10.5],phone:["Phone room","lift","R",12.5],
+nc:["New Content door","open","C",14.3],mem:["Memory Zone","nc","C",15.3],expo:["Stanley Parable 2","mem","C",16.3],
+after:["Later runs","expo","C",17.3],menu:["Main menu","after","C",18.3]};
+// endings: id,name,choice on map,place,side,row,kind,steps,what happens,bucket
+const B="Go to the boss's office: left door, up the stairs",M="Enter 2845 on the boss's keypad and ride the lift down",C="Right door, then straight ahead to the warehouse";
+const E=[
+["coward","Coward","Shut your own door","office","L",0,"o",["Stay in office 427","Close the door"],"Stanley never leaves, and the Narrator is unimpressed."],
+["heaven","Heaven","Use five PCs, five runs","office","L",1,"o",["Finish the game at least once","Each run, find the one PC showing “awaiting input” and use it","Look at desk 419, desk 423, outside the boss's office, desk 434, then your own desk","Don't close the game in between, or the count resets"],"A room full of buttons to press. Restart manually to leave."],
+["white","Whiteboard","Enter room 426","office","R",0,"o",["Restart until the office turns blue, which is random","Open door 426","Use the option at the bottom right of the whiteboard"],"Barking mode until you restart. More an Easter egg than an ending; the run carries on."],
+["serious","Serious Room","Try to cheat","office","R",1,"o",["Play the 2013 PC version","Add -console to its launch options","Open the console and enter sv_cheats 1, repeating if needed"],"The Narrator locks you in a very serious room with a very serious table. Not available in Ultra Deluxe."],
+["window","Window","Climb out at desk 434","open","L",2,"o",["Go to desk 434 in the first open-plan room","Climb the chair, then the desk","Go out through the window","Answer the Narrator's question"],"You are outside the map. Yes gets you a song, no gets you a lecture.","A much darker scene in which the bucket's past comes out."],
+["broom","Broom Closet","Stay in the closet","hall","L",5,"o",["Left door","Pass the meeting room and enter the broom closet","Close the door and wait"],"The Narrator loses patience and asks for a new player. Come back on later runs for more, until it gets boarded up.","New commentary about the two of you in there."],
+["mariella","Mariella","Go down, not up","stairs","L",6,"o",["Left door","At the stairwell, go down","Keep walking through the looping rooms"],"Also called Insane. Stanley questions reality, and the story passes to a woman named Mariella.","Starts the same, then drifts further away the longer you walk."],
+["pod","Escape Pod","Back out as it shuts","boss","L",7,"o",[B,"Step in, then back out before the doors close","Walk back to the start","Enter the office door that is now open and climb to the pod"],"The Narrator goes silent, and the pod turns out to need them too.","The end differs: you lose the bucket for one run, then get a replacement."],
+["elevator","Elevator","Ride up, down, repeat","boss","L",8,"u",[B,"Enter 2845 to open the lift","Ride down without getting off, then back up","Return to the office, listen, and repeat until it goes somewhere new"],"Also called Press Conference. Riding a lift makes Stanley famous.","The Narrator's lines change significantly."],
+["museum","Museum","Follow ESCAPE","secret","L",9,"o",[B,M,"Before the facility, turn left at the red escape sign","Follow the corridor and drop down"],"A second narrator saves Stanley from a crusher and shows you a museum of the game's making.","The museum is now about buckets. Touch the one on display."],
+["bottom","Facility Floor","Climb off the walkway","mcf","L",10,"u",[B,M,"Enter the mind control facility","At the first button platform, climb the chair and desk","Drop over the railing"],"Full name: Bottom of the Mind Control Facility. The Narrator finally acknowledges an old exploit.","The bucket would like to build a home here with you."],
+["countdown","Countdown","Press ON","ctrl","L",11,"o",[B,M,"Cross the facility and ride up to the power controls","Press ON"],"A bomb timer starts. None of the buttons help.","Enormous changes: watch birds and switch between videos."],
+["freedom","Freedom","Press OFF","ctrl","L",12,"o",[B,M,"Cross the facility and ride up to the power controls","Press OFF"],"Do everything you are told, and you are free. Stanley is happy.","The story diverges near the end."],
+["confusion","Confusion","Turn left, lift down","lounge","R",5,"o",["Right door","Past the lounge, take the open door on the left","Ride the lift down instead of rejoining the path","Keep going through each restart"],"The story gets lost, a yellow line tries to fix it, and a schedule on the wall says this was all planned.","A completely different ending: an intervention to make you destroy the bucket."],
+["powerful","Powerful","Jump off the ledge","ware","R",6,"o",[C,"Jump to the floor below"],"Stanley proves a point, fatally.","The Narrator's lines change."],
+["vent","Vent","Cross to the boxes","ware","R",7,"u",[C,"Cross the plank to the boxes on the left","Get into the vent","Walk to the end and stop the recorder"],"You find a recording. Gamepressure says the plank appears after the New Content ending.","The recording is of someone losing their grip."],
+["cold","Cold Feet","Get off, then jump","lift","R",8,"o",[C,"Board the cargo lift","Step back off before it leaves","Jump down"],"You changed your mind about the lift, and then about the floor.","The Narrator's lines change."],
+["zending","Zending","Red door","cat","R",9,"o",[C,"Ride the cargo lift and drop onto the catwalk","Take the red door","In the room of lights, jump off the stairs repeatedly"],"The Narrator is happy here. You keep jumping anyway.","Leads to the shared “What is and isn't a bucket?” ending."],
+["games","Games","Let the baby burn","blue","R",10,"o",[C,"Ride the cargo lift and drop onto the catwalk","Take the blue door, three times","Rate the Narrator's work, then fail the baby game"],"You are sent into other games: Firewatch and Rocket League in Ultra Deluxe, Minecraft and Portal in 2013.","Leads to the shared “What is and isn't a bucket?” ending."],
+["art","Art","Save it for four hours","blue","R",11,"o",[C,"Ride the cargo lift and drop onto the catwalk","Take the blue door, three times","Keep pressing the baby's button for two hours","Keep both buttons going for two more"],"Four hours of work earn you a monologue from someone who isn't the Narrator.","Leads to the shared “What is and isn't a bucket?” ending."],
+["apartment","Apartment","Answer the phone","phone","R",12,"o",[C,"Ride the cargo lift all the way across","Pick up the ringing phone","Press the keys you are told to"],"Also called Phone. Stanley goes home, but home isn't what it seems.","You and the bucket grow closer."],
+["real","Not Stanley","Unplug the phone","phone","R",13,"o",[C,"Ride the cargo lift all the way across","Pull the phone's plug from the wall","Return to the two doors and go left"],"Also called Real Person. The Narrator realises a person is playing, and the story falls apart.","A different video. Back at the doors, go right twice, then left."],
+["newc","New Content","Enter door 416","nc","L",14.3,"u",["See a few endings first","Enter the New Content door in the hall before the two doors","Ride through the presentation to the jump circle"],"A grand build-up to very little.","New lines, same result."],
+["skip","Skip Button","Keep pressing skip","mem","R",15.3,"u",["See New Content, then return to the door","Explore the Memory Zone and its reviews","Find the skip button and keep pressing it until the room opens"],"Each press skips further ahead in time, while the Narrator is left alone."],
+["sequel","Sequel","Tour the expo","expo","L",16.3,"u",["See Skip Button, then return to the door","Tour the Stanley Parable 2 expo","Leave through the exit"],"The Narrator pitches a sequel. Its features, including the bucket, then turn up in the game."],
+["hole","Infinite Hole","Keep jumping in","expo","R",16.3,"u",["Reach the Stanley Parable 2 expo","Jump into the Infinite Hole until you hit bottom"],"The hole isn't quite infinite. Gamepressure calls this a mini ending, since you return to the expo."],
+["figs","Figurines","Find all six","after","L",17.3,"u",["See Sequel and take the figurine in the expo","Dark corner opposite the secret lift","Boss's bathroom","Under the stairs, on the Mariella route","Open locker by the coloured doors (leave the bucket behind)","Warehouse gangplank, on the Vent route","Start another run"],"A nostalgic tour of the places you found them."],
+["newnew","New New Content","Bring the bucket back","after","R",17.3,"b",["See Sequel and pick up the bucket","Return to the expo hall when it reopens","Take the bucket to where you first saw it"],"The expo again, with changes. The guides give few details on this route.","Only available with the bucket."],
+["epi","Epilogue","Choose Epilogue","menu","L",18.3,"u",["See Figurines","Relaunch the game and answer its time and brightness prompts until they stop","Choose Epilogue in the main menu"],"A walk through the desert, long after it all."]
+].map(([id,name,how,at,side,row,kind,steps,what,bucket])=>({id,name,how,at,side,row,kind,steps,what,bucket}));
+const $=i=>document.getElementById(i),Y=r=>34+r*60,W=800,H=Y(18.3)+40;
+const cx={L:285,C:400,R:515},hw=p=>p==="C"?78:75;
+const KIND={o:"Original ending",u:"New in Ultra Deluxe",b:"Ultra Deluxe, bucket only"};
+const FILT=[["all","All"],["o","Original"],["u","New in Ultra Deluxe"],["b","Changed by the bucket"]];
+let seen=[],sel="freedom",filt="all";
+try{seen=JSON.parse(localStorage.getItem("stanley-seen"))||[]}catch{}
+if(!Array.isArray(seen))seen=[];
+const edge=id=>{const[,par,s,r]=P[id];if(!par)return"";const[,,ps,pr]=P[par],x=cx[s],y=Y(r),px=cx[ps],py=Y(pr);
+ if(id==="phone")return`M${px-75} ${py}H425V${y}H${x-75}`;
+ return x===px?`M${px} ${py}V${y}`:`M${px} ${py}V${Y(2.65)}H${x}V${y}`};
+const stub=e=>{const s=P[e.at][2],y=Y(P[e.at][3]),ey=Y(e.row),x=cx[s],out=e.side==="L"?180:620,mid=e.side==="L"?195:605;return`M${x} ${y}H${mid}V${ey}H${out}`};
+const bucketIcon=(x,y)=>`<g transform="translate(${x} ${y})" aria-hidden="true"><path d="M2 5C2-4 14-4 14 5" fill="none" stroke="#1c1b19" stroke-width="1.6"/><path d="M0 5H16L13.5 18H2.5Z" fill="#c3cad0" stroke="#1c1b19" stroke-width="1.4"/><path d="M4 7.5L5 15.5" stroke="#fff" stroke-width="2"/></g>`;
+const door=(x,y,c,t)=>`<rect x="${x-37}" y="${y-39}" width="74" height="78" fill="var(--ink)"/><rect x="${x-32}" y="${y-34}" width="64" height="73" fill="${c}"/><circle cx="${x+24}" cy="${y+8}" r="3.5" fill="#1c1b19"/><text x="${x}" y="${y-6}" text-anchor="middle" font-size="14" font-weight="800" style="fill:#1c1b19">${t.split(" ").map((w,i)=>`<tspan x="${x}" dy="${i*16}">${w}</tspan>`).join("")}</text>`;
+const fits=e=>filt==="all"||(filt==="b"?!!e.bucket:e.kind===filt);
+function draw(){
+ const cur=E.find(e=>e.id===sel),route=[];for(let p=cur.at;p;p=P[p][1])route.push(p);
+ const hot=route.map(edge).join("")+stub(cur);
+ $("map").setAttribute("viewBox",`0 0 ${W} ${H}`);
+ $("map").innerHTML=`<g fill="none" stroke="var(--line)" stroke-width="3">${Object.keys(P).map(p=>`<path d="${edge(p)}"/>`).join("")}${E.map(e=>`<path d="${stub(e)}"/>`).join("")}</g>
+ <g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${hot}" stroke="#1c1b19" stroke-width="12"/><path d="${hot}" stroke="#ffd60a" stroke-width="8"/></g>`
+ +Object.entries(P).map(([id,[t,,s,r]])=>{const x=cx[s],y=Y(r),h=hw(s);if(id==="left"||id==="right")return door(x,y,route.includes(id)?"#ffd60a":"#d9a987",t);
+  return`<rect x="${x-h}" y="${y-18}" width="${h*2}" height="36" rx="3" fill="var(--room)" stroke="${route.includes(id)?"#ffd60a":"var(--line)"}" stroke-width="${route.includes(id)?4:1}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13.5" font-weight="600">${t}</text>`}).join("")
+ +E.map(e=>{const x=e.side==="L"?10:620,y=Y(e.row)-24,k=e.kind==="u"?"ud":e.kind==="b"?"bk":"";
+  return`<g class="e ${k} ${e.id===sel?"on":""} ${fits(e)?"":"dim"}" data-id="${e.id}" tabindex="0" role="button" aria-pressed="${e.id===sel}" aria-label="${e.name}: ${e.how}${seen.includes(e.id)?", seen":""}"><rect x="${x}" y="${y}" width="170" height="48" rx="4"/><text x="${x+10}" y="${y+18}" font-size="13">${e.how}</text><text x="${x+10}" y="${y+37}" font-size="16" font-weight="800">${e.name}${seen.includes(e.id)?" ✓":""}</text>${e.bucket&&e.kind!=="b"?bucketIcon(x+147,y+25):""}</g>`}).join("");
+ $("panel").innerHTML=`<h3>${cur.name}</h3><p class="kind">${KIND[cur.kind]}</p><ol>${cur.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p>${cur.what}</p>${cur.bucket?`<p class="buck"><b>With the bucket:</b> ${cur.bucket}</p>`:""}<button id="mark" aria-pressed="${seen.includes(sel)}">${seen.includes(sel)?"Seen ✓":"Mark as seen"}</button>`;
+ $("tools").innerHTML=FILT.map(([k,t])=>`<button id="f-${k}" data-f="${k}" aria-pressed="${k===filt}">${t}</button>`).join("")+`<span id="count">${E.filter(e=>seen.includes(e.id)).length} of ${E.length} seen</span>`;
+}
+const pick=id=>{sel=id;draw();$("panel").scrollTop=0};
+$("map").addEventListener("click",e=>{const g=e.target.closest(".e");if(g)pick(g.dataset.id)});
+$("map").addEventListener("keydown",e=>{const g=e.target.closest(".e");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const id=g.dataset.id;pick(id);$("map").querySelector(`[data-id="${id}"]`).focus()}});
+$("tools").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filt=b.dataset.f;draw();$("f-"+filt).focus()}});
+$("panel").addEventListener("click",e=>{if(e.target.id!=="mark")return;seen=seen.includes(sel)?seen.filter(x=>x!==sel):[...seen,sel];try{localStorage.setItem("stanley-seen",JSON.stringify(seen))}catch{}draw();$("mark").focus()});
+const shared=["zending","games","art"];
+$("blist").innerHTML=E.filter(e=>e.bucket&&!shared.includes(e.id)).map(e=>[e.name,e.bucket]).concat([["Zending, Games and Art","All three lead to one shared ending, “What is and isn't a bucket?”"]]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+addEventListener("claude:export",e=>e.detail.setRows("#map",E.map(x=>({Ending:x.name,Type:KIND[x.kind],Route:x.steps.join("; "),"What happens":x.what,"With the bucket":x.bucket||"",Seen:seen.includes(x.id)?"yes":"no"}))));
+draw();
+}</script></body></html>
